@@ -1,4 +1,4 @@
-//Martin Guzman Lab 9//
+//Martin Guzman Lab 10//
 const name = "Ada";
 let labsCompleted = 6;
 let isEnrolled = false;
@@ -6,7 +6,9 @@ labsCompleted = labsCompleted + 1;
 console.log(`${name} has completed ${labsCompleted} labs.`);
 const likeBtn = document.querySelector("#like-btn");
 const likeCount = document.querySelector("#like-count");
-
+if (localStorage.getItem("theme") === "dark") {
+document.body.classList.add("dark");
+}
 
 let likes = 0;
 function incrementLikes() {
@@ -30,6 +32,8 @@ likeBtn.addEventListener("click", incrementLikes)
 const themeBtn = document.querySelector("#theme-btn");
 themeBtn.addEventListener("click", function() {
 document.body.classList.toggle("dark");
+const isDark = document.body.classList.contains("dark");
+localStorage.setItem("theme", isDark ? "dark" : "light");
 });
 
 
@@ -50,19 +54,19 @@ console.warn("like-btn not found on this page");
 
 
 const LikeCounter = {
-likes: 0,
+likes: Number(localStorage.getItem("likes")) || 0,
 increment() {
 this.likes = this.likes + 1;
+localStorage.setItem("likes", this.likes);
 this.render();
 },
 render() {
 likeCount.textContent = `${this.likes} likes`;
 }
 };
-likeBtn.addEventListener("click", function() {
-LikeCounter.increment();
-});
 
+
+LikeCounter.render();
 
 function getGreetingAfterDelay() {
 return new Promise(function(resolve) {
@@ -96,4 +100,22 @@ console.error(error);
 }
 factBtn.addEventListener("click", loadFact);
 
+const locationBtn = document.querySelector("#location-btn");
+const locationDisplay = document.querySelector("#location-display");
+locationBtn.addEventListener("click", function() {
+if (!("geolocation" in navigator)) {
+locationDisplay.textContent =
+"Geolocation isn't supported.";
+return;
+}
+navigator.geolocation.getCurrentPosition(function(position) {
+const lat = position.coords.latitude.toFixed(2);
+const lon = position.coords.longitude.toFixed(2);
+locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+}, function(error) {
+locationDisplay.textContent =
+"Location access was denied.";
+console.warn(error);
+});
+});
 
