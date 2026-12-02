@@ -1,13 +1,22 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-//Martin Guzman Lab 10//
+//Martin Guzman Lab 12//
 const name = "Ada";
 let labsCompleted = 6;
 let isEnrolled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${name} has completed ${labsCompleted} labs.`);
-const likeBtn = document.querySelector("#like-btn");
-const likeCount = document.querySelector("#like-count");
+const likeBtn = document.querySelector<HTMLButtonElement>("#like-btn");
+const likeCount = document.querySelector<HTMLParagraphElement>("#like-count");
+
+if (likeBtn && likeCount) {
+likeBtn.addEventListener("click", function() {
+LikeCounter.increment();
+});
+} else {
+console.warn("Like button or count element missing from the page");
+}
+
 if (localStorage.getItem("theme") === "dark") {
     document.body.classList.add("dark");
 }
